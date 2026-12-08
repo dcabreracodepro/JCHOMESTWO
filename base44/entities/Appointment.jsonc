@@ -1,0 +1,80 @@
+{
+  "name": "Appointment",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "title": "Name"
+    },
+    "email": {
+      "type": "string",
+      "title": "Email",
+      "format": "email"
+    },
+    "phone": {
+      "type": "string",
+      "title": "Phone"
+    },
+    "call_type": {
+      "type": "string",
+      "title": "Call Type",
+      "enum": [
+        "phone",
+        "video"
+      ],
+      "enumColors": [
+        "blue",
+        "purple"
+      ]
+    },
+    "appointment_date": {
+      "type": "string",
+      "title": "Date (YYYY-MM-DD)"
+    },
+    "appointment_time": {
+      "type": "string",
+      "title": "Time (EST)"
+    },
+    "date_label": {
+      "type": "string",
+      "title": "Readable Date"
+    },
+    "status": {
+      "type": "string",
+      "title": "Status",
+      "enum": [
+        "scheduled",
+        "cancelled"
+      ],
+      "enumColors": [
+        "green",
+        "red"
+      ],
+      "default": "scheduled"
+    }
+  },
+  "required": [
+    "name",
+    "email",
+    "appointment_date",
+    "appointment_time"
+  ],
+  "rls": {
+    "create": {},
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

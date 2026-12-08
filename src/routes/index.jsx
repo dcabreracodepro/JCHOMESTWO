@@ -1,27 +1,50 @@
 import { createFileRoute } from "@tanstack/react-router";
+import Header from "@/components/site/Header";
+import Footer from "@/components/site/Footer";
+import Hero from "@/components/site/Hero";
+import Listings from "@/components/site/Listings";
+import Services from "@/components/site/Services";
+import Process from "@/components/site/Process";
+import Bio from "@/components/site/Bio";
+import RecentSales from "@/components/site/RecentSales";
+import Testimonials from "@/components/site/Testimonials";
+import BookingSection from "@/components/site/BookingSection";
 
 export const Route = createFileRoute("/")({
-  head: () => ({ meta: [{ title: "Base44 App" }] }),
   component: HomePage,
+  head: () => ({
+    meta: [
+      { title: "Jackie Chang | Orlando Real Estate" },
+      {
+        name: "description",
+        content:
+          "Jackie Chang helps buyers, sellers and investors across Orlando, Winter Park, Lake Nona, Windermere, Dr. Phillips and Kissimmee. Book a free consultation.",
+      },
+      { property: "og:title", content: "Jackie Chang | Orlando Real Estate" },
+      {
+        property: "og:description",
+        content:
+          "Stop searching. Start living in Central Florida. Tailored guidance for buyers, sellers and investors in Greater Orlando.",
+      },
+    ],
+  }),
 });
 
 function HomePage() {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-background px-6">
-      <div className="flex max-w-sm flex-col items-center text-center">
-        <div aria-hidden="true" className="mb-8 w-40 space-y-2.5 rounded-xl border bg-card p-4 shadow-sm">
-          <div className="h-2 w-12 rounded-full bg-foreground/80" />
-          <div className="h-2 w-full rounded-full bg-muted" />
-          <div className="h-2 w-3/4 rounded-full bg-muted" />
-          <div className="grid grid-cols-3 gap-2 pt-1.5">
-            <div className="h-8 rounded-md bg-muted" />
-            <div className="h-8 rounded-md bg-muted" />
-            <div className="h-8 rounded-md bg-muted" />
-          </div>
-        </div>
-        <h1 className="text-2xl font-semibold tracking-tight text-foreground">Your app will appear here</h1>
-        <p className="mt-2 text-balance text-sm text-muted-foreground">Describe what you want to build, and this page becomes it.</p>
-      </div>
-    </main>
+    <div className="min-h-screen bg-background">
+      <Header />
+      <main>
+        <Hero />
+        <Listings />
+        <Services />
+        <Process />
+        <Bio />
+        <RecentSales />
+        <Testimonials />
+        <BookingSection />
+      </main>
+      <Footer />
+    </div>
   );
 }

@@ -13,6 +13,11 @@ export default {
   			sm: 'calc(var(--radius) - 4px)'
   		},
   		colors: {
+  			sand: 'hsl(var(--sand) / <alpha-value>)',
+  			clay: 'hsl(var(--clay) / <alpha-value>)',
+  			claydeep: 'hsl(var(--clay-deep) / <alpha-value>)',
+  			sage: 'hsl(var(--sage) / <alpha-value>)',
+  			ink: 'hsl(var(--ink) / <alpha-value>)',
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',
   			card: {
